@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="row">
+  
+    <div class="col-md-3">
+      <% @original_book = @book %>
+      <% @book = @book_new %>
+      <%= render 'layouts/sidebar' %>
+      <% @book = @original_book %>
+
+    </div>
+
+    <div class="col-md-8 offset-md-1">
+      <h2>Book detail</h2>
+      <table class="table">
+        <tr>
+          <td style="width: 20%;">
+            <%= image_tag get_profile_image(current_user, 80, 80) %>
+            <%= link_to @user.name, user_path(@user) %>
+          </td>
+          <td style="width: 40%;">
+            <%= link_to @book.title, book_path(@book) %>
+          </td>
+          <td style="width: 40%;">
+            <%= @book.body %>
+          </td>
+
+          <% if @book.user == current_user %>
+            <td><%= link_to "Edit", edit_book_path(@book), class:"btn btn-success" %></td>
+            <td><%= link_to "Destroy", book_path(@book), method: :delete, "data-confirm": "本当に削除しますか？", class: "btn btn-sm btn-danger" %></td>
+          <% end %>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
